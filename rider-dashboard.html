@@ -3,26 +3,63 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Rider Dashboard • Food Delivery</title>
+    <title>Rider Dashboard • FoodieHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <!-- Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
+    <link rel="stylesheet" href="./css/design-system.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/dashboard.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
+
+    <style>
+      /* Rider online toggle */
+      #availabilityToggle { display: none; }
+      .online-toggle-wrap {
+        display: flex;
+        justify-content: center;
+        margin: 12px 0 24px;
+      }
+      .online-btn {
+        font-family: 'Poppins', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 18px 60px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .online-btn.is-online  { background: var(--success, #4CAF50); color: white; }
+      .online-btn.is-offline { background: var(--gray-300, #E0E0E0); color: var(--gray-700, #616161); }
+
+      /* Assigned order card */
+      .assigned-order {
+        border: 1.5px solid var(--border, #E0E0E0);
+        border-radius: 16px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        background: var(--gray-100, #F5F5F5);
+      }
+      .assigned-order.has-order {
+        border-color: var(--primary, #FF6B35);
+        background: rgba(255,107,53,0.05);
+      }
+    </style>
   </head>
   <body>
+
+    <!-- ── Navbar ── -->
     <header class="navbar">
       <div class="navbar__left">
-        <a class="navbar__logo" href="./index.html">Foodie</a>
+        <a class="navbar__logo" href="./index.html">
+          <div class="logo-icon">🍔</div>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
       </div>
       <div class="navbar__right">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
@@ -33,48 +70,74 @@
     </header>
 
     <main class="dashboard">
+      <!-- ── Sidebar ── -->
       <aside class="sidebar">
-        <a class="sidebar__item is-active" href="#work">Delivery</a>
-        <a class="sidebar__item" href="#earnings">Earnings</a>
+        <a class="sidebar__logo" href="./index.html">
+          <div class="logo-dot"></div>
+          Rider Panel
+        </a>
+        <a class="sidebar__item is-active" href="#work">
+          <span class="s-icon">🛵</span> Delivery
+        </a>
+        <a class="sidebar__item" href="#earnings">
+          <span class="s-icon">💵</span> Earnings
+        </a>
       </aside>
 
+      <!-- ── Dash Content ── -->
       <section class="dash-content">
+
+        <!-- Current Assignment -->
         <div class="panel" id="work">
-          <div class="row-between">
-            <h2 class="panel__title">Current Assignment</h2>
-            <label class="switch">
-              <input id="availabilityToggle" type="checkbox" />
-              <span>Online</span>
+          <h2 class="panel__title">🛵 Current Assignment</h2>
+
+          <!-- Hidden checkbox (JS toggles it) -->
+          <input type="checkbox" id="availabilityToggle" />
+
+          <!-- Visual go online/offline button (JS should also wire this) -->
+          <div class="online-toggle-wrap">
+            <label for="availabilityToggle" id="onlineLabelBtn" class="online-btn is-offline">
+              Go Online
             </label>
           </div>
 
-          <div id="assignedOrder" class="assigned-order muted">No assigned order</div>
-          <div id="riderMap" class="map map--small"></div>
+          <div id="assignedOrder" class="assigned-order muted">
+            No assigned order — go online to receive deliveries
+          </div>
+
+          <div id="riderMap" class="map map--small" style="margin-bottom:16px"></div>
 
           <div class="row-between">
-            <button id="pickedUpBtn" class="btn btn--secondary" type="button" disabled>
-              Picked Up
+            <button id="pickedUpBtn" class="btn btn--secondary" type="button" disabled
+              style="font-family:'Poppins',sans-serif;padding:12px 28px">
+              ✅ Picked Up
             </button>
-            <button id="deliveredBtn" class="btn btn--primary" type="button" disabled>
-              Delivered
+            <button id="deliveredBtn" class="btn btn--primary" type="button" disabled
+              style="font-family:'Poppins',sans-serif;padding:12px 28px">
+              🏠 Delivered
             </button>
           </div>
         </div>
 
+        <!-- Earnings -->
         <div class="panel" id="earnings">
-          <h2 class="panel__title">Earnings</h2>
-          <div class="stats">
+          <h2 class="panel__title">💵 Earnings</h2>
+          <div class="stats" style="margin-bottom:20px">
             <div class="stat">
+              <span class="stat__icon">🛵</span>
               <div class="stat__label">Total Deliveries</div>
               <div id="statDeliveries" class="stat__value">—</div>
             </div>
             <div class="stat">
+              <span class="stat__icon">💰</span>
               <div class="stat__label">Total Earnings</div>
               <div id="statEarnings" class="stat__value">—</div>
             </div>
           </div>
+          <h3 class="panel__subtitle">Delivery History</h3>
           <div id="earningsHistory" class="list"></div>
         </div>
+
       </section>
     </main>
 
@@ -85,7 +148,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
-
     <!-- Leaflet -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -93,6 +155,22 @@
     <script src="./js/utils.js"></script>
     <script src="./js/auth.js"></script>
     <script src="./js/rider.js"></script>
+
+    <script>
+      /* Sync visual label with hidden checkbox */
+      const toggle = document.getElementById('availabilityToggle');
+      const labelBtn = document.getElementById('onlineLabelBtn');
+      if (toggle && labelBtn) {
+        toggle.addEventListener('change', () => {
+          if (toggle.checked) {
+            labelBtn.textContent = 'Go Offline';
+            labelBtn.className = 'online-btn is-online';
+          } else {
+            labelBtn.textContent = 'Go Online';
+            labelBtn.className = 'online-btn is-offline';
+          }
+        });
+      }
+    </script>
   </body>
 </html>
-

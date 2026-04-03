@@ -3,22 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Checkout • Food Delivery</title>
+    <title>Checkout • FoodieHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/design-system.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
   </head>
   <body>
+
+    <!-- ── Navbar ── -->
     <header class="navbar navbar--compact">
       <div class="navbar__left">
-        <a class="icon-btn" href="./cart.html" aria-label="Back">←</a>
-        <a class="navbar__logo" href="./index.html">Foodie</a>
+        <a class="icon-btn" href="./cart.html" aria-label="Back">← Cart</a>
+        <a class="navbar__logo" href="./index.html">
+          <div class="logo-icon">🍔</div>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
       </div>
       <div class="navbar__right">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
@@ -28,90 +31,122 @@
       </div>
     </header>
 
-    <main class="page page--checkout">
-      <section class="section">
-        <div class="section__header">
-          <h2 class="section__title">Checkout</h2>
+    <main class="page page--checkout fade-in">
+
+      <!-- Step indicator -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:28px">
+        <div style="display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--primary,#FF6B35)">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--primary,#FF6B35);color:white;display:flex;align-items:center;justify-content:center;font-size:13px">1</div>
+          Address
         </div>
+        <div style="width:40px;height:2px;background:var(--primary,#FF6B35);margin:0 8px"></div>
+        <div style="display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--primary,#FF6B35)">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--primary,#FF6B35);color:white;display:flex;align-items:center;justify-content:center;font-size:13px">2</div>
+          Payment
+        </div>
+        <div style="width:40px;height:2px;background:var(--gray-300,#E0E0E0);margin:0 8px"></div>
+        <div style="display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--muted,#9E9E9E)">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--gray-300,#E0E0E0);color:var(--gray-700,#616161);display:flex;align-items:center;justify-content:center;font-size:13px">3</div>
+          Confirm
+        </div>
+      </div>
 
+      <div class="section">
         <div class="checkout-grid">
-          <div class="panel">
-            <h3 class="panel__title">Delivery</h3>
-            <div class="form">
-              <div class="form__row">
-                <label class="label" for="savedAddresses">Saved addresses</label>
-                <select id="savedAddresses" class="input">
-                  <option value="">Select saved address</option>
-                </select>
-              </div>
-              <div class="form__row">
-                <label class="label" for="deliveryAddress">Address</label>
-                <input id="deliveryAddress" class="input" type="text" placeholder="Street, area..." />
-              </div>
-              <div class="form__row form__row--2col">
-                <div>
-                  <label class="label" for="addrLat">Lat</label>
-                  <input id="addrLat" class="input" type="number" step="any" />
+
+          <!-- ── Left: Address + Payment ── -->
+          <div style="display:grid;gap:20px">
+
+            <!-- Delivery Address -->
+            <div class="panel">
+              <h3 class="panel__title">📍 Delivery Address</h3>
+              <div class="form">
+                <div class="form__row">
+                  <label class="label" for="savedAddresses">Saved Addresses</label>
+                  <select id="savedAddresses" class="input">
+                    <option value="">Select a saved address</option>
+                  </select>
                 </div>
-                <div>
-                  <label class="label" for="addrLng">Lng</label>
-                  <input id="addrLng" class="input" type="number" step="any" />
+                <div class="form__row">
+                  <label class="label" for="deliveryAddress">Street Address</label>
+                  <input id="deliveryAddress" class="input" type="text" placeholder="Enter delivery address…" />
+                </div>
+                <div class="form__row form__row--2col">
+                  <div>
+                    <label class="label" for="addrLat">Latitude</label>
+                    <input id="addrLat" class="input" type="number" step="any" placeholder="e.g. 33.72" />
+                  </div>
+                  <div>
+                    <label class="label" for="addrLng">Longitude</label>
+                    <input id="addrLng" class="input" type="number" step="any" placeholder="e.g. 73.04" />
+                  </div>
                 </div>
               </div>
             </div>
 
-            <h3 class="panel__title">Payment</h3>
-            <div class="radio-group">
-              <label class="radio">
-                <input type="radio" name="paymentMethod" value="cod" checked />
-                <span>Cash on Delivery</span>
-              </label>
-              <label class="radio">
-                <input type="radio" name="paymentMethod" value="card" />
-                <span>Card (UI only)</span>
-              </label>
-            </div>
-
-            <div class="form">
-              <div class="form__row">
-                <label class="label" for="specialInstructions">Special instructions</label>
-                <textarea
-                  id="specialInstructions"
-                  class="input"
-                  rows="4"
-                  placeholder="Any notes for the rider or restaurant..."
-                ></textarea>
+            <!-- Payment Method -->
+            <div class="panel">
+              <h3 class="panel__title">💳 Payment Method</h3>
+              <div class="radio-group">
+                <label class="radio">
+                  <input type="radio" name="paymentMethod" value="cod" checked />
+                  <span>💵 Cash on Delivery</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="paymentMethod" value="card" />
+                  <span>💳 Credit / Debit Card <em style="font-size:12px;color:var(--muted)">(UI only)</em></span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="paymentMethod" value="jazzcash" />
+                  <span>📱 JazzCash / Easypaisa <em style="font-size:12px;color:var(--muted)">(UI only)</em></span>
+                </label>
               </div>
             </div>
+
+            <!-- Special Instructions -->
+            <div class="panel">
+              <h3 class="panel__title">📝 Special Instructions</h3>
+              <div class="form">
+                <div class="form__row">
+                  <label class="label" for="specialInstructions">Notes for rider or restaurant</label>
+                  <textarea id="specialInstructions" class="input" rows="4"
+                    placeholder="Any special requests, gate code, etc…"></textarea>
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          <aside class="panel">
-            <h3 class="panel__title">Order Summary</h3>
+          <!-- ── Right: Order Summary ── -->
+          <aside class="panel checkout-panel">
+            <h3 class="panel__title">🧾 Order Summary</h3>
             <div id="checkoutItems" class="mini-items"></div>
             <div class="summary">
               <div class="summary__row">
                 <span>Subtotal</span>
-                <span id="sumSubtotal">0</span>
+                <span id="sumSubtotal">Rs. 0</span>
               </div>
               <div class="summary__row">
-                <span>Delivery fee</span>
-                <span id="sumDelivery">0</span>
+                <span>Delivery Fee</span>
+                <span id="sumDelivery">Rs. 0</span>
               </div>
               <div class="summary__row">
                 <span>Discount</span>
-                <span id="sumDiscount">0</span>
+                <span id="sumDiscount" style="color:var(--success)">−Rs. 0</span>
               </div>
               <div class="summary__row summary__row--total">
                 <span>Total</span>
-                <span id="sumTotal">0</span>
+                <span id="sumTotal" style="color:var(--primary,#FF6B35)">Rs. 0</span>
               </div>
             </div>
-            <button id="placeOrderBtn" class="btn btn--primary btn--full" type="button">
-              Place Order
+            <button id="placeOrderBtn" class="btn btn--primary btn--full" type="button"
+              style="font-family:'Poppins',sans-serif;font-size:15px;padding:14px;margin-top:4px">
+              🚀 Place Order
             </button>
           </aside>
+
         </div>
-      </section>
+      </div>
     </main>
 
     <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
@@ -129,4 +164,3 @@
     <script src="./js/checkout.js"></script>
   </body>
 </html>
-

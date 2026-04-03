@@ -3,22 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Admin Dashboard • Food Delivery</title>
+    <title>Admin Dashboard • FoodieHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/design-system.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/dashboard.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
   </head>
   <body>
+
+    <!-- ── Navbar ── -->
     <header class="navbar">
       <div class="navbar__left">
-        <a class="navbar__logo" href="./index.html">Foodie</a>
+        <a class="navbar__logo" href="./index.html">
+          <div class="logo-icon">🍔</div>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
       </div>
       <div class="navbar__right">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
@@ -29,62 +32,95 @@
     </header>
 
     <main class="dashboard">
+      <!-- ── Sidebar ── -->
       <aside class="sidebar">
-        <button class="sidebar__hamburger" id="sidebarToggle" type="button">Menu</button>
-        <a class="sidebar__item is-active" href="#overview">Overview</a>
-        <a class="sidebar__item" href="#restaurants">Restaurants</a>
-        <a class="sidebar__item" href="#categories">Categories</a>
-        <a class="sidebar__item" href="#promotions">Promotions</a>
-        <a class="sidebar__item" href="#users">Users</a>
-        <a class="sidebar__item" href="#riders">Riders</a>
-        <a class="sidebar__item" href="#orders">Orders</a>
-        <a class="sidebar__item" href="#settings">Settings</a>
+        <button class="sidebar__hamburger" id="sidebarToggle" type="button">☰ Menu</button>
+        <a class="sidebar__logo" href="./index.html">
+          <div class="logo-dot"></div>
+          Admin Panel
+        </a>
+        <a class="sidebar__item is-active" href="#overview">
+          <span class="s-icon">🏠</span> Overview
+        </a>
+        <a class="sidebar__item" href="#restaurants">
+          <span class="s-icon">🏪</span> Restaurants
+        </a>
+        <a class="sidebar__item" href="#categories">
+          <span class="s-icon">🗂️</span> Categories
+        </a>
+        <a class="sidebar__item" href="#promotions">
+          <span class="s-icon">📢</span> Promotions
+        </a>
+        <a class="sidebar__item" href="#users">
+          <span class="s-icon">👥</span> Users
+        </a>
+        <a class="sidebar__item" href="#riders">
+          <span class="s-icon">🛵</span> Riders
+        </a>
+        <a class="sidebar__item" href="#orders">
+          <span class="s-icon">📦</span> All Orders
+        </a>
+        <a class="sidebar__item" href="#settings">
+          <span class="s-icon">⚙️</span> Settings
+        </a>
       </aside>
 
+      <!-- ── Dash Content ── -->
       <section class="dash-content">
+
+        <!-- Overview -->
         <div class="panel" id="overview">
-          <h2 class="panel__title">Overview</h2>
+          <h2 class="panel__title">Platform Overview</h2>
           <div class="stats">
             <div class="stat">
+              <span class="stat__icon">👥</span>
               <div class="stat__label">Total Users</div>
               <div id="statUsers" class="stat__value">—</div>
             </div>
             <div class="stat">
-              <div class="stat__label">Total Restaurants</div>
+              <span class="stat__icon">🏪</span>
+              <div class="stat__label">Restaurants</div>
               <div id="statRestaurants" class="stat__value">—</div>
             </div>
             <div class="stat">
+              <span class="stat__icon">📦</span>
               <div class="stat__label">Orders Today</div>
               <div id="statOrdersToday" class="stat__value">—</div>
             </div>
             <div class="stat">
+              <span class="stat__icon">💰</span>
               <div class="stat__label">Revenue Today</div>
               <div id="statRevenueToday" class="stat__value">—</div>
             </div>
           </div>
         </div>
 
+        <!-- Restaurants -->
         <div class="panel" id="restaurants">
-          <h2 class="panel__title">Restaurants</h2>
+          <h2 class="panel__title">🏪 Restaurant Management</h2>
           <div id="restaurantsList" class="list"></div>
         </div>
 
+        <!-- Categories -->
         <div class="panel" id="categories">
-          <h2 class="panel__title">Categories</h2>
-          <form id="categoryForm" class="form form--inline">
-            <input id="catName" class="input" type="text" placeholder="Name" required />
-            <input id="catIcon" class="input" type="text" placeholder="Icon (emoji)" />
-            <button class="btn btn--secondary" type="submit">Add</button>
+          <h2 class="panel__title">🗂️ Categories</h2>
+          <form id="categoryForm" class="form" style="margin-bottom:16px">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+              <input id="catName" class="input" type="text" placeholder="Category name" required style="flex:2;min-width:140px" />
+              <input id="catIcon" class="input" type="text" placeholder="Emoji icon" style="flex:0.5;min-width:80px;max-width:100px" />
+              <button class="btn btn--secondary" type="submit">Add Category</button>
+            </div>
           </form>
-          <p class="helper muted">Drag to reorder priority.</p>
+          <p class="helper muted" style="margin-bottom:10px">Drag items to reorder priority.</p>
           <div id="categoriesList" class="list list--draggable"></div>
         </div>
 
+        <!-- Promotions -->
         <div class="panel" id="promotions">
-          <h2 class="panel__title">Promotions</h2>
-          <form id="promoForm" class="form">
+          <h2 class="panel__title">📢 Promotions</h2>
+          <form id="promoForm" class="form" style="margin-bottom:24px">
             <div class="form__row">
-              <label class="label" for="promoTitle">Title</label>
+              <label class="label" for="promoTitle">Banner Title</label>
               <input id="promoTitle" class="input" type="text" required />
             </div>
             <div class="form__row">
@@ -95,78 +131,81 @@
               <div>
                 <label class="label" for="promoType">Type</label>
                 <select id="promoType" class="input" required>
-                  <option value="admin">Admin</option>
+                  <option value="admin">Admin (global)</option>
                   <option value="vendor">Vendor</option>
                 </select>
               </div>
               <div>
-                <label class="label" for="promoPriority">Priority score</label>
+                <label class="label" for="promoPriority">Priority Score</label>
                 <input id="promoPriority" class="input" type="number" value="0" required />
               </div>
             </div>
             <div class="form__row">
-              <label class="label" for="promoRestaurantId">RestaurantId (optional)</label>
-              <input id="promoRestaurantId" class="input" type="text" />
+              <label class="label" for="promoRestaurantId">Restaurant ID (optional)</label>
+              <input id="promoRestaurantId" class="input" type="text" placeholder="Link to a restaurant" />
             </div>
             <div class="form__row">
-              <label class="label" for="promoCode">Discount code (optional)</label>
-              <input id="promoCode" class="input" type="text" />
+              <label class="label" for="promoCode">Discount Code (optional)</label>
+              <input id="promoCode" class="input" type="text" placeholder="e.g. SAVE20" />
             </div>
             <div class="form__row form__row--2col">
               <div>
-                <label class="label" for="promoStart">Start</label>
+                <label class="label" for="promoStart">Start Date/Time</label>
                 <input id="promoStart" class="input" type="datetime-local" required />
               </div>
               <div>
-                <label class="label" for="promoEnd">End</label>
+                <label class="label" for="promoEnd">End Date/Time</label>
                 <input id="promoEnd" class="input" type="datetime-local" required />
               </div>
             </div>
             <div class="form__row">
-              <label class="label" for="promoImage">Image</label>
+              <label class="label" for="promoImage">Banner Image</label>
               <input id="promoImage" class="input" type="file" accept="image/*" required />
             </div>
-            <label class="switch">
+            <label class="switch" style="margin:4px 0">
               <input id="promoActive" type="checkbox" checked />
               <span>Active</span>
             </label>
-            <button class="btn btn--primary" type="submit">Create promotion</button>
+            <button class="btn btn--primary" type="submit"
+              style="font-family:'Poppins',sans-serif">Create Promotion</button>
           </form>
           <div id="promotionsList" class="list"></div>
         </div>
 
+        <!-- Users -->
         <div class="panel" id="users">
-          <h2 class="panel__title">Users</h2>
+          <h2 class="panel__title">👥 All Users</h2>
           <div id="usersList" class="list"></div>
         </div>
 
+        <!-- Riders -->
         <div class="panel" id="riders">
-          <h2 class="panel__title">Riders</h2>
+          <h2 class="panel__title">🛵 Riders</h2>
           <div id="ridersList" class="list"></div>
         </div>
 
+        <!-- Orders -->
         <div class="panel" id="orders">
-          <h2 class="panel__title">Orders</h2>
+          <h2 class="panel__title">📦 All Orders</h2>
           <div id="allOrders" class="list"></div>
         </div>
 
+        <!-- Settings -->
         <div class="panel" id="settings">
-          <h2 class="panel__title">Settings</h2>
-          <form id="commissionForm" class="form form--inline">
-            <input
-              id="commissionPercent"
-              class="input"
-              type="number"
-              step="0.01"
-              min="0"
-              max="100"
-              placeholder="Commission %"
-              required
-            />
-            <button class="btn btn--secondary" type="submit">Save</button>
-          </form>
-          <div id="commissionInfo" class="helper muted"></div>
+          <h2 class="panel__title">⚙️ Platform Settings</h2>
+          <div class="form__row" style="max-width:400px">
+            <label class="label" for="commissionPercent">Platform Commission (%)</label>
+            <form id="commissionForm" class="form">
+              <div style="display:flex;gap:10px;align-items:flex-end">
+                <input id="commissionPercent" class="input" type="number" step="0.01"
+                  min="0" max="100" placeholder="e.g. 10" required />
+                <button class="btn btn--secondary" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+          <div id="commissionInfo" class="helper muted" style="margin-top:10px"></div>
         </div>
+
       </section>
     </main>
 
@@ -186,4 +225,3 @@
     <script src="./js/admin.js"></script>
   </body>
 </html>
-

@@ -1,12 +1,38 @@
-@media (max-width: 767px){
-  .navbar__center{ display:none; }
-  .form--inline{ grid-template-columns: 1fr; }
-  .checkout-grid{ display:grid; gap:14px; }
-  .checkout-panel{ position:sticky; bottom:80px; }
+/* ── Mobile ── */
+@media (max-width: 767px) {
+  .navbar__center { display: none; }
+  .form--inline   { flex-direction: column; }
+  .checkout-grid  { grid-template-columns: 1fr; }
+  .checkout-panel { position: static; }
+
+  .tracking-grid  { grid-template-columns: 1fr !important; }
+  .tracking-map   { height: 260px !important; }
+
+  .restaurant-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .restaurant-head__actions { align-self: flex-end; }
+
+  .reviews-summary { flex-direction: column; gap: 14px; }
+  .reviews-big-num { font-size: 40px; }
+
+  .footer-inner { grid-template-columns: 1fr; }
+  .site-footer  { padding: 32px 20px 24px; }
+  .footer-bottom { flex-direction: column; gap: 4px; }
 }
 
-@media (min-width: 768px){
-  .checkout-grid{ display:grid; grid-template-columns: 1.3fr .7fr; gap:14px; }
-  .checkout-panel{ position:sticky; top:88px; align-self:start; }
+/* ── Tablet ── */
+@media (min-width: 768px) {
+  .checkout-grid  { grid-template-columns: 1.4fr 0.6fr; }
+  .checkout-panel { position: sticky; top: 88px; align-self: start; }
 }
 
+/* ── Desktop ── */
+@media (min-width: 1024px) {
+  .slide { height: 400px; }
+  .tracking-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .tracking-left-col { display: grid; gap: 16px; }
+}

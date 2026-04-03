@@ -3,29 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Restaurant • Food Delivery</title>
+    <title>Restaurant • FoodieHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/design-system.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/restaurant.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
   </head>
   <body>
+
+    <!-- ── Navbar ── -->
     <header class="navbar navbar--compact">
       <div class="navbar__left">
-        <a class="icon-btn" href="./index.html" aria-label="Back">←</a>
-        <a class="navbar__logo" href="./index.html">Foodie</a>
+        <a class="icon-btn" href="./index.html" aria-label="Back">← Back</a>
+        <a class="navbar__logo" href="./index.html">
+          <div class="logo-icon">🍔</div>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
       </div>
       <div class="navbar__right">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
           <span class="icon">☾</span>
         </button>
-        <a class="icon-btn" href="./cart.html" aria-label="Cart">
+        <a class="icon-btn cart-icon-wrap" href="./cart.html" aria-label="Cart">
           <span class="icon">🛒</span>
           <span id="cartBadge" class="badge hidden">0</span>
         </a>
@@ -33,29 +36,35 @@
       </div>
     </header>
 
-    <main class="page page--restaurant">
+    <main class="page page--restaurant fade-in">
+
+      <!-- ── Restaurant Header ── -->
       <section id="restaurantHeader" class="restaurant-header">
         <div class="skeleton header-skeleton"></div>
       </section>
 
+      <!-- ── Sticky Category Tabs ── -->
       <section class="menu-nav">
         <div id="menuTabs" class="tabs-row"></div>
       </section>
 
+      <!-- ── Featured Items ── -->
       <section id="featuredSection" class="section hidden">
         <div class="section__header">
-          <h2 class="section__title">Featured</h2>
+          <h2 class="section__title">⭐ Featured</h2>
         </div>
         <div id="featuredRow" class="hscroll"></div>
       </section>
 
+      <!-- ── Deals ── -->
       <section id="dealsSection" class="section hidden">
         <div class="section__header">
-          <h2 class="section__title">Deals</h2>
+          <h2 class="section__title">🏷️ Active Deals</h2>
         </div>
         <div id="dealsRow" class="grid grid--deals"></div>
       </section>
 
+      <!-- ── Menu ── -->
       <section class="section">
         <div class="section__header">
           <h2 class="section__title">Menu</h2>
@@ -63,20 +72,21 @@
         <div id="menuContainer" class="menu"></div>
       </section>
 
+      <!-- ── Reviews ── -->
       <section class="section">
         <div class="section__header">
           <h2 class="section__title">Reviews</h2>
           <button id="writeReviewBtn" class="btn btn--secondary hidden" type="button">
-            Write a Review
+            ✏️ Write a Review
           </button>
         </div>
         <div id="reviewsSummary" class="reviews-summary"></div>
         <div id="reviewsList" class="reviews-list"></div>
       </section>
+
     </main>
 
     <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
-
     <div id="modalHost" class="modal-host hidden" aria-hidden="true"></div>
 
     <!-- Firebase (compat) -->
@@ -92,4 +102,3 @@
     <script src="./js/restaurant.js"></script>
   </body>
 </html>
-

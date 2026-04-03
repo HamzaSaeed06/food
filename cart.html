@@ -3,22 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Cart • Food Delivery</title>
+    <title>Cart • FoodieHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/design-system.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/homepage.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
   </head>
   <body>
+
+    <!-- ── Navbar ── -->
     <header class="navbar navbar--compact">
       <div class="navbar__left">
-        <a class="icon-btn" href="./index.html" aria-label="Back">←</a>
-        <a class="navbar__logo" href="./index.html">Foodie</a>
+        <a class="icon-btn" href="./index.html" aria-label="Back">← Back</a>
+        <a class="navbar__logo" href="./index.html">
+          <div class="logo-icon">🍔</div>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
       </div>
       <div class="navbar__right">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
@@ -28,57 +32,68 @@
       </div>
     </header>
 
-    <main class="page page--cart">
-      <section class="section">
-        <div class="section__header">
-          <h2 class="section__title">Your Cart</h2>
-          <button id="clearCartBtn" class="btn btn--ghost hidden" type="button">Clear</button>
-        </div>
+    <main class="page page--cart fade-in">
 
-        <div id="cartEmpty" class="empty-state hidden">
-          <p class="empty-state__title">Your cart is empty</p>
-          <a class="btn btn--primary" href="./index.html">Browse restaurants</a>
-        </div>
+      <div class="checkout-grid">
 
-        <div id="cartItems" class="cart-items"></div>
-      </section>
-
-      <aside class="checkout-panel">
-        <div class="panel">
-          <h3 class="panel__title">Summary</h3>
-          <div class="summary">
-            <div class="summary__row">
-              <span>Subtotal</span>
-              <span id="sumSubtotal">0</span>
-            </div>
-            <div class="summary__row">
-              <span>Delivery fee</span>
-              <span id="sumDelivery">0</span>
-            </div>
-            <div class="summary__row">
-              <span>Discount</span>
-              <span id="sumDiscount">0</span>
-            </div>
-            <div class="summary__row summary__row--total">
-              <span>Total</span>
-              <span id="sumTotal">0</span>
-            </div>
+        <!-- ── Cart Items ── -->
+        <section class="section" style="margin:0">
+          <div class="section__header">
+            <h2 class="section__title">Your Cart 🛒</h2>
+            <button id="clearCartBtn" class="btn btn--ghost hidden" type="button">Clear All</button>
           </div>
 
-          <div class="promo">
-            <label class="label" for="promoCode">Promo code</label>
-            <div class="promo__row">
-              <input id="promoCode" class="input" type="text" placeholder="Enter code" />
-              <button id="applyPromoBtn" class="btn btn--secondary" type="button">Apply</button>
-            </div>
-            <p id="promoHint" class="helper muted"></p>
+          <div id="cartEmpty" class="empty-state hidden">
+            <div class="empty-state__icon">🛒</div>
+            <p class="empty-state__title">Your cart is empty</p>
+            <p class="muted" style="margin:0 0 20px;font-size:14px">Add some delicious items to get started!</p>
+            <a class="btn btn--primary" href="./index.html">Browse Restaurants</a>
           </div>
 
-          <a id="proceedBtn" class="btn btn--primary btn--full" href="./checkout.html">
-            Proceed to Checkout
-          </a>
-        </div>
-      </aside>
+          <div id="cartItems" class="cart-items"></div>
+        </section>
+
+        <!-- ── Order Summary ── -->
+        <aside class="checkout-panel">
+          <div class="panel">
+            <h3 class="panel__title">Order Summary</h3>
+
+            <div class="summary">
+              <div class="summary__row">
+                <span>Subtotal</span>
+                <span id="sumSubtotal">Rs. 0</span>
+              </div>
+              <div class="summary__row">
+                <span>Delivery Fee</span>
+                <span id="sumDelivery">Rs. 0</span>
+              </div>
+              <div class="summary__row">
+                <span>Discount</span>
+                <span id="sumDiscount" style="color:var(--success)">−Rs. 0</span>
+              </div>
+              <div class="summary__row summary__row--total">
+                <span>Total</span>
+                <span id="sumTotal" style="color:var(--primary,#FF6B35)">Rs. 0</span>
+              </div>
+            </div>
+
+            <div class="promo">
+              <label class="label" for="promoCode">Promo Code</label>
+              <div class="promo__row">
+                <input id="promoCode" class="input" type="text" placeholder="Enter code" />
+                <button id="applyPromoBtn" class="btn btn--secondary" type="button">Apply</button>
+              </div>
+              <p id="promoHint" class="helper muted"></p>
+            </div>
+
+            <a id="proceedBtn" class="btn btn--primary btn--full" href="./checkout.html"
+               style="font-family:'Poppins',sans-serif;font-size:15px;padding:14px">
+              Proceed to Checkout →
+            </a>
+          </div>
+        </aside>
+
+      </div>
     </main>
 
     <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
@@ -97,4 +112,3 @@
     <script src="./js/checkout.js"></script>
   </body>
 </html>
-

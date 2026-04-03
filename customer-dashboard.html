@@ -3,28 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Customer Dashboard • Food Delivery</title>
+    <title>My Account • FoodieHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/design-system.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/dashboard.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
   </head>
   <body>
+
+    <!-- ── Navbar ── -->
     <header class="navbar">
       <div class="navbar__left">
-        <a class="navbar__logo" href="./index.html">Foodie</a>
+        <a class="navbar__logo" href="./index.html">
+          <div class="logo-icon">🍔</div>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
       </div>
       <div class="navbar__right">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
           <span class="icon">☾</span>
         </button>
-        <a class="icon-btn" href="./cart.html" aria-label="Cart">
+        <a class="icon-btn cart-icon-wrap" href="./cart.html" aria-label="Cart">
           <span class="icon">🛒</span>
           <span id="cartBadge" class="badge hidden">0</span>
         </a>
@@ -33,54 +36,75 @@
     </header>
 
     <main class="dashboard">
+      <!-- ── Sidebar ── -->
       <aside class="sidebar">
-        <a class="sidebar__item is-active" href="./customer-dashboard.html">Profile</a>
-        <a class="sidebar__item" href="#orders">Orders</a>
-        <a class="sidebar__item" href="#addresses">Addresses</a>
-        <a class="sidebar__item" href="#favorites">Favorites</a>
+        <a class="sidebar__logo" href="./index.html">
+          <div class="logo-dot"></div>
+          My Account
+        </a>
+        <a class="sidebar__item is-active" href="./customer-dashboard.html">
+          <span class="s-icon">👤</span> Profile
+        </a>
+        <a class="sidebar__item" href="#orders">
+          <span class="s-icon">📦</span> Orders
+        </a>
+        <a class="sidebar__item" href="#addresses">
+          <span class="s-icon">📍</span> Addresses
+        </a>
+        <a class="sidebar__item" href="#favorites">
+          <span class="s-icon">❤️</span> Favorites
+        </a>
       </aside>
 
+      <!-- ── Content ── -->
       <section class="dash-content">
+
         <div class="panel" id="profile">
-          <h2 class="panel__title">Profile</h2>
+          <h2 class="panel__title">👤 My Profile</h2>
           <form id="profileForm" class="form">
             <div class="form__row">
-              <label class="label" for="pName">Name</label>
+              <label class="label" for="pName">Full Name</label>
               <input id="pName" class="input" type="text" required />
             </div>
             <div class="form__row">
-              <label class="label" for="pPhone">Phone</label>
+              <label class="label" for="pPhone">Phone Number</label>
               <input id="pPhone" class="input" type="tel" />
             </div>
             <div class="form__row">
-              <label class="label" for="pAddress">Default address</label>
+              <label class="label" for="pAddress">Default Address</label>
               <input id="pAddress" class="input" type="text" />
             </div>
-            <button class="btn btn--primary" type="submit">Save</button>
+            <button class="btn btn--primary" type="submit"
+              style="font-family:'Poppins',sans-serif;font-size:15px;padding:13px 28px">
+              Save Changes
+            </button>
           </form>
         </div>
 
         <div class="panel" id="orders">
-          <h2 class="panel__title">Order History</h2>
+          <h2 class="panel__title">📦 Order History</h2>
           <div id="orderHistory" class="list"></div>
         </div>
 
         <div class="panel" id="addresses">
-          <h2 class="panel__title">Saved Addresses</h2>
-          <form id="addressForm" class="form form--inline">
-            <input id="addrLabel" class="input" type="text" placeholder="Label (Home)" required />
-            <input id="addrText" class="input" type="text" placeholder="Address" required />
-            <input id="addrLat" class="input" type="number" step="any" placeholder="Lat" required />
-            <input id="addrLng" class="input" type="number" step="any" placeholder="Lng" required />
-            <button class="btn btn--secondary" type="submit">Add</button>
+          <h2 class="panel__title">📍 Saved Addresses</h2>
+          <form id="addressForm" class="form" style="margin-bottom:16px">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+              <input id="addrLabel" class="input" type="text" placeholder="Label (e.g. Home)" required style="min-width:120px;flex:1" />
+              <input id="addrText" class="input" type="text" placeholder="Full address" required style="min-width:200px;flex:2" />
+              <input id="addrLat" class="input" type="number" step="any" placeholder="Latitude" required style="min-width:110px;flex:1" />
+              <input id="addrLng" class="input" type="number" step="any" placeholder="Longitude" required style="min-width:110px;flex:1" />
+              <button class="btn btn--secondary" type="submit">Add</button>
+            </div>
           </form>
           <div id="addressList" class="list"></div>
         </div>
 
         <div class="panel" id="favorites">
-          <h2 class="panel__title">Favorites</h2>
+          <h2 class="panel__title">❤️ Favorite Restaurants</h2>
           <div id="favoriteRestaurants" class="grid grid--restaurants"></div>
         </div>
+
       </section>
     </main>
 
@@ -99,4 +123,3 @@
     <script src="./js/customer.js"></script>
   </body>
 </html>
-

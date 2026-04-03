@@ -3,23 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Vendor Dashboard • Food Delivery</title>
+    <title>Vendor Dashboard • FoodieHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="./css/design-system.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/dashboard.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
   </head>
   <body>
+
+    <!-- ── Navbar ── -->
     <header class="navbar">
       <div class="navbar__left">
-        <a class="navbar__logo" href="./index.html">Foodie</a>
+        <a class="navbar__logo" href="./index.html">
+          <div class="logo-icon">🍔</div>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
       </div>
       <div class="navbar__right">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
@@ -30,43 +33,68 @@
     </header>
 
     <main class="dashboard">
+      <!-- ── Sidebar ── -->
       <aside class="sidebar">
-        <button class="sidebar__hamburger" id="sidebarToggle" type="button">Menu</button>
-        <a class="sidebar__item is-active" href="#overview">Overview</a>
-        <a class="sidebar__item" href="#menu">Menu Management</a>
-        <a class="sidebar__item" href="#deals">Deals</a>
-        <a class="sidebar__item" href="#orders">Orders</a>
-        <a class="sidebar__item" href="#analytics">Analytics</a>
-        <a class="sidebar__item" href="#profile">Profile Settings</a>
+        <button class="sidebar__hamburger" id="sidebarToggle" type="button">☰ Menu</button>
+        <a class="sidebar__logo" href="./index.html">
+          <div class="logo-dot"></div>
+          Vendor Panel
+        </a>
+        <a class="sidebar__item is-active" href="#overview">
+          <span class="s-icon">🏠</span> Overview
+        </a>
+        <a class="sidebar__item" href="#menu">
+          <span class="s-icon">🍽️</span> Menu Management
+        </a>
+        <a class="sidebar__item" href="#deals">
+          <span class="s-icon">🏷️</span> Deals
+        </a>
+        <a class="sidebar__item" href="#orders">
+          <span class="s-icon">📋</span> Orders
+        </a>
+        <a class="sidebar__item" href="#analytics">
+          <span class="s-icon">📊</span> Analytics
+        </a>
+        <a class="sidebar__item" href="#profile">
+          <span class="s-icon">⚙️</span> Restaurant Settings
+        </a>
       </aside>
 
+      <!-- ── Dash Content ── -->
       <section class="dash-content">
+
+        <!-- Overview -->
         <div class="panel" id="overview">
           <h2 class="panel__title">Overview</h2>
           <div class="stats">
             <div class="stat">
-              <div class="stat__label">Today’s Orders</div>
+              <span class="stat__icon">📦</span>
+              <div class="stat__label">Today's Orders</div>
               <div id="statTodayOrders" class="stat__value">—</div>
             </div>
             <div class="stat">
-              <div class="stat__label">Today’s Revenue</div>
+              <span class="stat__icon">💰</span>
+              <div class="stat__label">Today's Revenue</div>
               <div id="statTodayRevenue" class="stat__value">—</div>
             </div>
             <div class="stat">
+              <span class="stat__icon">⏳</span>
               <div class="stat__label">Pending Orders</div>
               <div id="statPendingOrders" class="stat__value">—</div>
             </div>
             <div class="stat">
+              <span class="stat__icon">⭐</span>
               <div class="stat__label">Avg Rating</div>
               <div id="statAvgRating" class="stat__value">—</div>
             </div>
           </div>
         </div>
 
+        <!-- Menu Management -->
         <div class="panel" id="menu">
-          <h2 class="panel__title">Menu Management</h2>
+          <h2 class="panel__title">🍽️ Menu Management</h2>
           <div class="split">
-            <div>
+            <div style="overflow-x:auto">
               <table class="table">
                 <thead>
                   <tr>
@@ -82,7 +110,7 @@
             </div>
             <div>
               <form id="menuItemForm" class="form">
-                <h3 class="panel__subtitle" id="menuFormTitle">Add Item</h3>
+                <h3 class="panel__subtitle" id="menuFormTitle">Add New Item</h3>
                 <input id="itemId" type="hidden" />
                 <div class="form__row">
                   <label class="label" for="itemName">Name</label>
@@ -93,7 +121,7 @@
                   <input id="itemCategory" class="input" type="text" required />
                 </div>
                 <div class="form__row">
-                  <label class="label" for="itemPrice">Price</label>
+                  <label class="label" for="itemPrice">Price (Rs.)</label>
                   <input id="itemPrice" class="input" type="number" step="0.01" required />
                 </div>
                 <div class="form__row">
@@ -101,10 +129,9 @@
                   <textarea id="itemDesc" class="input" rows="3"></textarea>
                 </div>
                 <div class="form__row">
-                  <label class="label" for="itemImage">Image</label>
+                  <label class="label" for="itemImage">Item Image</label>
                   <input id="itemImage" class="input" type="file" accept="image/*" />
                 </div>
-
                 <div class="form__row form__row--2col">
                   <label class="switch">
                     <input id="itemAvailable" type="checkbox" checked />
@@ -115,33 +142,29 @@
                     <span>Featured</span>
                   </label>
                 </div>
-
                 <div class="form__row">
                   <div class="row-between">
                     <label class="label">Customizations</label>
-                    <button id="addCustomizationGroup" class="btn btn--ghost" type="button">
-                      Add group
-                    </button>
+                    <button id="addCustomizationGroup" class="btn btn--ghost" type="button">+ Add Group</button>
                   </div>
                   <div id="customizationBuilder" class="customization-builder"></div>
                 </div>
-
-                <div class="form__row">
-                  <button class="btn btn--primary" type="submit">Save</button>
-                  <button id="resetMenuForm" class="btn btn--secondary" type="button">
-                    Reset
-                  </button>
+                <div style="display:flex;gap:10px">
+                  <button class="btn btn--primary" type="submit"
+                    style="font-family:'Poppins',sans-serif;font-size:14px">Save Item</button>
+                  <button id="resetMenuForm" class="btn btn--secondary" type="button">Reset</button>
                 </div>
               </form>
             </div>
           </div>
         </div>
 
+        <!-- Deals -->
         <div class="panel" id="deals">
-          <h2 class="panel__title">Deals</h2>
-          <form id="dealForm" class="form">
+          <h2 class="panel__title">🏷️ Deals</h2>
+          <form id="dealForm" class="form" style="margin-bottom:24px">
             <div class="form__row">
-              <label class="label" for="dealTitle">Title</label>
+              <label class="label" for="dealTitle">Deal Title</label>
               <input id="dealTitle" class="input" type="text" required />
             </div>
             <div class="form__row">
@@ -150,16 +173,16 @@
             </div>
             <div class="form__row form__row--2col">
               <div>
-                <label class="label" for="dealOriginal">Original price</label>
+                <label class="label" for="dealOriginal">Original Price</label>
                 <input id="dealOriginal" class="input" type="number" step="0.01" required />
               </div>
               <div>
-                <label class="label" for="dealDiscounted">Discounted price</label>
+                <label class="label" for="dealDiscounted">Discounted Price</label>
                 <input id="dealDiscounted" class="input" type="number" step="0.01" required />
               </div>
             </div>
             <div class="form__row">
-              <label class="label" for="dealItems">Items included</label>
+              <label class="label" for="dealItems">Items Included</label>
               <select id="dealItems" class="input" multiple></select>
             </div>
             <div class="form__row form__row--2col">
@@ -173,29 +196,31 @@
               </div>
             </div>
             <div class="form__row">
-              <label class="label" for="dealImage">Image</label>
+              <label class="label" for="dealImage">Deal Image</label>
               <input id="dealImage" class="input" type="file" accept="image/*" />
             </div>
-            <button class="btn btn--primary" type="submit">Create Deal</button>
+            <button class="btn btn--primary" type="submit"
+              style="font-family:'Poppins',sans-serif">Create Deal</button>
           </form>
-
           <div class="split">
             <div>
-              <h3 class="panel__subtitle">Active</h3>
+              <h3 class="panel__subtitle">Active Deals</h3>
               <div id="activeDeals" class="list"></div>
             </div>
             <div>
-              <h3 class="panel__subtitle">Expired</h3>
+              <h3 class="panel__subtitle">Expired Deals</h3>
               <div id="expiredDeals" class="list"></div>
             </div>
           </div>
         </div>
 
+        <!-- Orders -->
         <div class="panel" id="orders">
           <h2 class="panel__title">
-            Orders <span id="incomingBadge" class="badge hidden">0</span>
+            📋 Orders
+            <span id="incomingBadge" class="badge hidden" style="margin-left:8px;vertical-align:middle">0</span>
           </h2>
-          <div class="tabs-row">
+          <div class="tabs-row" style="margin-bottom:16px">
             <button class="tab is-active" data-orders-tab="incoming" type="button">Incoming</button>
             <button class="tab" data-orders-tab="history" type="button">History</button>
           </div>
@@ -206,33 +231,37 @@
           </audio>
         </div>
 
+        <!-- Analytics -->
         <div class="panel" id="analytics">
-          <h2 class="panel__title">Analytics</h2>
-          <canvas id="revenueChart" height="120"></canvas>
+          <h2 class="panel__title">📊 Analytics</h2>
+          <canvas id="revenueChart" height="120" style="margin-bottom:20px"></canvas>
           <div class="split">
             <div>
-              <h3 class="panel__subtitle">Top selling items</h3>
+              <h3 class="panel__subtitle">Top Selling Items</h3>
               <div id="topItems" class="list"></div>
             </div>
             <div>
-              <h3 class="panel__subtitle">Totals</h3>
+              <h3 class="panel__subtitle">Summary</h3>
               <div class="list">
                 <div class="list__item">
-                  <span>Total orders</span><strong id="totalOrders">—</strong>
+                  <span>Total Orders</span>
+                  <strong id="totalOrders">—</strong>
                 </div>
                 <div class="list__item">
-                  <span>Avg order value</span><strong id="avgOrderValue">—</strong>
+                  <span>Avg Order Value</span>
+                  <strong id="avgOrderValue">—</strong>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Restaurant Profile -->
         <div class="panel" id="profile">
-          <h2 class="panel__title">Restaurant Profile Settings</h2>
+          <h2 class="panel__title">⚙️ Restaurant Settings</h2>
           <form id="restaurantForm" class="form">
             <div class="form__row">
-              <label class="label" for="rName">Restaurant name</label>
+              <label class="label" for="rName">Restaurant Name</label>
               <input id="rName" class="input" type="text" required />
             </div>
             <div class="form__row">
@@ -241,57 +270,60 @@
             </div>
             <div class="form__row form__row--2col">
               <div>
-                <label class="label" for="rCuisine">Cuisine type</label>
+                <label class="label" for="rCuisine">Cuisine Type</label>
                 <input id="rCuisine" class="input" type="text" />
               </div>
               <div>
-                <label class="label" for="rDeliveryTime">Delivery time (min)</label>
+                <label class="label" for="rDeliveryTime">Delivery Time (min)</label>
                 <input id="rDeliveryTime" class="input" type="number" required />
               </div>
             </div>
             <div class="form__row form__row--2col">
               <div>
-                <label class="label" for="rDeliveryFee">Delivery fee</label>
+                <label class="label" for="rDeliveryFee">Delivery Fee (Rs.)</label>
                 <input id="rDeliveryFee" class="input" type="number" step="0.01" required />
               </div>
               <div>
-                <label class="label" for="rMinimumOrder">Minimum order</label>
+                <label class="label" for="rMinimumOrder">Minimum Order (Rs.)</label>
                 <input id="rMinimumOrder" class="input" type="number" step="0.01" required />
               </div>
             </div>
             <div class="form__row form__row--2col">
               <div>
-                <label class="label" for="rLat">Lat</label>
+                <label class="label" for="rLat">Latitude</label>
                 <input id="rLat" class="input" type="number" step="any" required />
               </div>
               <div>
-                <label class="label" for="rLng">Lng</label>
+                <label class="label" for="rLng">Longitude</label>
                 <input id="rLng" class="input" type="number" step="any" required />
               </div>
             </div>
             <div class="form__row">
-              <label class="label" for="rAddress">Address</label>
+              <label class="label" for="rAddress">Street Address</label>
               <input id="rAddress" class="input" type="text" required />
             </div>
             <div class="form__row form__row--2col">
               <div>
-                <label class="label" for="rBanner">Banner image</label>
+                <label class="label" for="rBanner">Banner Image</label>
                 <input id="rBanner" class="input" type="file" accept="image/*" />
               </div>
               <div>
-                <label class="label" for="rLogo">Logo image</label>
+                <label class="label" for="rLogo">Logo Image</label>
                 <input id="rLogo" class="input" type="file" accept="image/*" />
               </div>
             </div>
             <div class="form__row">
-              <label class="label">Opening hours (Mon-Sun)</label>
+              <label class="label">Opening Hours (Mon–Sun)</label>
               <div id="openingHours" class="hours-grid"></div>
             </div>
-
-            <button class="btn btn--primary" type="submit">Save Restaurant</button>
+            <button class="btn btn--primary" type="submit"
+              style="font-family:'Poppins',sans-serif;font-size:15px;padding:13px 28px">
+              Save Restaurant
+            </button>
           </form>
           <p id="approvalHint" class="helper muted"></p>
         </div>
+
       </section>
     </main>
 
@@ -311,4 +343,3 @@
     <script src="./js/vendor.js"></script>
   </body>
 </html>
-
