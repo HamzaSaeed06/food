@@ -1,0 +1,681 @@
+YOUR FIRST JOB — READ BEFORE TOUCHING ANYTHING
+Before writing a single line of code, do this:
+
+Read ALL existing files in this project
+Understand what has already been built
+Identify what is missing or wrong
+Then fix and upgrade everything according to instructions below
+
+Do NOT delete working Firebase logic. Do NOT delete working JavaScript functions.
+ONLY replace/rewrite the UI (HTML structure + CSS). Keep all JS logic intact.
+
+THE CORE PROBLEM TO FIX
+The current UI was built with a generic/custom design.
+You must REPLACE it completely with this Figma design:
+https://www.figma.com/design/zyTxJMZEN5SwBr3Pl9g3mK/Food-Delivery-Website---App-Design-UI-Kit--Community-?node-id=0-1
+Match it PIXEL PERFECT:
+
+Exact colors (orange/red accent #FF6B35 or as shown in Figma)
+Exact fonts (use Google Fonts: Poppins for headings, Inter for body)
+Exact card styles, shadows, border radius
+Exact spacing and layout grid
+Exact navbar, footer, buttons style
+
+
+DESIGN SYSTEM — IMPLEMENT THESE EXACTLY
+Colors (extract from Figma, use these as base)
+css:root {
+  --primary: #FF6B35;
+  --primary-dark: #E55A25;
+  --primary-light: #FF8C5A;
+  --secondary: #2D2D2D;
+  --background: #F8F8F8;
+  --white: #FFFFFF;
+  --gray-100: #F5F5F5;
+  --gray-200: #EEEEEE;
+  --gray-300: #E0E0E0;
+  --gray-500: #9E9E9E;
+  --gray-700: #616161;
+  --gray-900: #212121;
+  --success: #4CAF50;
+  --warning: #FF9800;
+  --danger: #F44336;
+  --info: #2196F3;
+
+  /* Dark mode */
+  --dark-bg: #121212;
+  --dark-surface: #1E1E1E;
+  --dark-card: #252525;
+  --dark-border: #333333;
+}
+
+[data-theme="dark"] {
+  --background: var(--dark-bg);
+  --white: var(--dark-surface);
+  --gray-100: var(--dark-card);
+  --gray-200: var(--dark-border);
+  --secondary: #F5F5F5;
+  --gray-900: #FFFFFF;
+  --gray-700: #BDBDBD;
+}
+Typography
+css@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+body { font-family: 'Inter', sans-serif; }
+h1, h2, h3, h4, h5, .logo { font-family: 'Poppins', sans-serif; }
+Reusable Component Styles
+css/* Cards */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* Primary Button */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:active { transform: scale(0.98); }
+
+/* Input fields */
+.input-field {
+  border: 1.5px solid var(--gray-300);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--white);
+  color: var(--gray-900);
+}
+.input-field:focus { border-color: var(--primary); }
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  background: var(--gray-900);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease;
+  min-width: 280px;
+}
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.info { border-left: 4px solid var(--info); }
+.toast.warning { border-left: 4px solid var(--warning); }
+@keyframes slideIn {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+PAGE 1 — index.html (HOMEPAGE) — FULL REWRITE
+Navbar — exact Figma style
+[Logo + Name]    [Search Bar - wide, rounded]    [Cart Icon] [Login Btn] [Avatar]
+
+Sticky navbar, white background, subtle bottom shadow
+Logo: orange circle icon + "FoodieHub" in Poppins bold
+Search: full rounded pill input with search icon inside, 400px wide on desktop
+Cart: orange badge showing item count
+On scroll: navbar shrinks slightly with smooth transition
+Mobile: hamburger menu, search full width below navbar
+
+Hero / Promotion Carousel
+
+Full width, height 400px on desktop / 220px on mobile
+Large food imagery background with gradient overlay
+Bold headline text + subtitle + CTA button
+Dot indicators at bottom
+Auto-rotate every 5 seconds
+Smooth fade or slide transition between slides
+Data from Firebase promotions collection
+
+Categories Row
+
+Horizontal scrollable row of pill-shaped category buttons
+Each: emoji icon + category name
+Active state: orange background white text
+Inactive: white background gray text with border
+Smooth scroll on mobile
+Data from Firebase categories collection
+
+Section: "Top Rated Near You"
+
+Section header: bold title left + "See All" link right (orange color)
+Horizontal scrollable cards on mobile, 4-column grid on desktop
+Each Restaurant Card:
+
+  [Food Image - full width, 180px height]
+  [Rating badge - top right of image - orange]
+  [Restaurant Name - bold 16px]
+  [Cuisine type - gray 13px]
+  [Delivery time icon + time] [Delivery fee icon + price]
+  [Distance badge]
+Section: "Popular Right Now"
+
+Same card layout, different data source (last 24h orders)
+Orange "🔥 Trending" label on card image
+
+Section: "Exclusive Deals"
+
+Wider cards showing deal info
+Strikethrough original price, bold discounted price
+Red discount percentage badge
+Countdown timer in red
+
+Footer
+
+Dark background (#2D2D2D)
+Logo + tagline
+Links: About, Contact, Terms, Privacy
+Social icons
+App download badges (UI only)
+
+
+PAGE 2 — restaurant.html — FULL REWRITE
+Restaurant Hero Header
+
+Full bleed banner image (300px tall)
+Floating card below banner (NOT inside):
+
+Restaurant logo circle (80px) overlapping banner bottom
+Name (Poppins 24px bold)
+Rating stars + review count
+Tags: cuisine type, delivery time, minimum order, delivery fee
+Open/Closed badge (green/red pill)
+Heart (favorite) + Share buttons top right
+
+
+
+Sticky Menu Category Tabs
+
+Horizontal tabs below header
+Underline style active indicator (orange)
+Smooth scroll to section on click
+Stick to top when scrolling past header
+
+Featured Items Row (if any)
+
+"Featured" label with star icon
+Horizontal scroll cards
+Larger image, name, price, add button
+
+Active Deals Section
+
+Orange-tinted background section
+Deal cards with countdown timer
+"DEAL" badge in red
+
+Menu Sections
+
+Each category as a section with bold heading
+Menu item rows:
+
+  [Food Image 80x80 rounded]  [Name bold] [Description 2 lines gray]
+                               [Price orange bold]            [+ Button orange]
+
+Tapping + opens Customization Bottom Drawer (mobile) / Modal (desktop)
+
+Customization Modal
+
+Slide-up drawer on mobile
+White background, rounded top corners
+Item image + name at top
+Customization groups with radio/checkbox options
+Quantity stepper (- 1 +)
+Sticky bottom bar: "Add to Cart - Rs. XXX" orange button
+
+Reviews Section
+
+Average rating big number + stars
+Progress bars for each star level
+Review cards: avatar initials + name + date + rating + comment
+
+
+PAGE 3 — cart.html
+Cart Layout (2-column desktop, single column mobile)
+Left side: Cart items list
+Right side: Order summary card (sticky)
+Cart Item Row
+[Image 70x70 rounded]  [Name bold] [Customizations gray small]
+                        [- qty +]              [Price] [Delete icon]
+
+Quantity change updates total in real-time
+Swipe to delete on mobile
+
+Order Summary Card
+
+White card, sticky on desktop
+Subtotal, Delivery Fee, Tax rows
+Promo code input with "Apply" button
+Divider line
+Total bold large
+"Proceed to Checkout" big orange button
+
+Empty Cart State
+
+Centered illustration (use emoji 🛒 large)
+"Your cart is empty" heading
+"Browse Restaurants" orange button
+
+
+PAGE 4 — checkout.html
+Step Indicator at top
+[1 Address] ——— [2 Payment] ——— [3 Confirm]
+Orange for active, gray for inactive
+Step 1: Delivery Address
+
+Map placeholder (Leaflet.js map for pin drop)
+"Use my location" button
+Manual address form fields
+Saved addresses list (if logged in)
+
+Step 2: Payment
+
+Payment method cards (radio select style):
+
+Cash on Delivery (selected by default)
+Credit/Debit Card (UI only)
+JazzCash / Easypaisa (UI only)
+
+
+
+Step 3: Order Review + Place Order
+
+Items summary
+Address summary
+Payment summary
+Special instructions textarea
+Big "Place Order" orange button
+Placing order shows loading spinner
+
+
+PAGE 5 — tracking.html
+Split Layout
+Left: Status timeline + details
+Right: Live map (Leaflet.js)
+Status Timeline
+
+Vertical timeline with circles
+Completed: orange filled circle + orange line
+Current: pulsing orange circle animation
+Pending: gray circle
+Each step: icon + label + timestamp
+
+Live Map
+
+Full height Leaflet map
+3 markers: Restaurant (orange), Customer (blue), Rider (animated)
+Rider marker moves smoothly on location update
+Route line between points
+
+Bottom Info Card (mobile: full screen drawer)
+
+Rider name + photo placeholder + phone call button
+Estimated time remaining
+Order items summary
+
+
+PAGE 6 — login.html / register.html
+Centered Card Design
+
+White card, max-width 440px, centered on page
+Background: subtle food pattern or gradient
+Logo at top
+Tab switcher: "Login" | "Register"
+Form fields with floating labels
+Social login buttons (Google) - orange outlined
+"Forgot Password" link
+Submit button full width orange
+
+
+PAGE 7 — vendor-dashboard.html
+Sidebar + Main Content Layout
+[Sidebar 260px fixed] | [Main Content area]
+Sidebar
+
+Logo at top
+Nav items with icons:
+
+Overview (home icon)
+Menu (menu icon)
+Deals (tag icon)
+Orders (receipt icon)
+Analytics (chart icon)
+Settings (gear icon)
+
+
+Active item: orange background, white text
+Bottom: vendor avatar + name + logout
+
+Overview Tab
+
+Stats row: 4 metric cards
+
+Today's Orders (number + trend arrow)
+Today's Revenue (PKR amount)
+Pending Orders (badge number - orange)
+Avg Rating (stars)
+
+
+Recent Orders table
+Quick Actions buttons
+
+Menu Management Tab
+
+"Add New Item" orange button top right
+Search + filter bar
+Menu items in table/card grid:
+
+Image thumbnail
+Name, category, price
+Available toggle switch (orange when on)
+Featured star toggle
+Edit / Delete action buttons
+
+
+Add Item Modal/Drawer:
+
+Image upload (drag & drop zone)
+Name, description, category, price inputs
+Customization builder (add/remove groups)
+Available + Featured toggles
+Save button
+
+
+
+Orders Tab
+
+Real-time incoming orders with notification sound
+Tabs: Pending | Active | Completed
+Order card:
+
+Order ID + time
+Customer name
+Items list
+Total amount
+Action buttons (Accept/Reject or status update)
+
+
+
+Analytics Tab
+
+Revenue bar chart (last 7 days) using Chart.js
+Top selling items list with image
+Total orders count, avg order value
+
+
+PAGE 8 — admin-dashboard.html
+Same sidebar layout as vendor but different nav:
+
+Overview
+Restaurants (approve/reject/feature)
+Categories (manage)
+Promotions (banner management)
+Users (all users list)
+Orders (all orders)
+Settings (commission %)
+
+Restaurant Approval Cards
+
+Pending restaurants in card grid
+Restaurant info + owner info
+Approve (green) / Reject (red) buttons
+"Feature on Homepage" toggle
+
+Promotions Manager
+
+Create promotion form:
+
+Image upload
+Title, subtitle
+Start date/time, End date/time
+Priority score slider
+Type: Global / Restaurant
+
+
+Active promotions list with edit/delete
+
+
+PAGE 9 — rider-dashboard.html
+Simple Mobile-First Layout
+
+Status toggle: "Go Online" big green button / "Go Offline" gray button
+Current Order card (when assigned):
+
+Order details
+Customer address
+Map showing route
+"Picked Up" → "Delivered" action buttons
+
+
+Earnings summary card
+Delivery history list
+
+
+MISSING FEATURES TO ADD
+If any of these are not in existing code, ADD them now:
+1. Toast Notification System
+javascriptfunction showToast(message, type = 'info') {
+  const container = document.querySelector('.toast-container') 
+    || (() => {
+      const c = document.createElement('div');
+      c.className = 'toast-container';
+      document.body.appendChild(c);
+      return c;
+    })();
+  
+  const icons = { success: '✓', error: '✕', info: 'ℹ', warning: '⚠' };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+2. Skeleton Loader
+javascriptfunction showSkeleton(container, count = 4) {
+  container.innerHTML = Array(count).fill(`
+    <div class="card" style="padding:0">
+      <div class="skeleton" style="height:180px;border-radius:16px 16px 0 0"></div>
+      <div style="padding:16px">
+        <div class="skeleton" style="height:18px;width:70%;margin-bottom:8px"></div>
+        <div class="skeleton" style="height:14px;width:50%;margin-bottom:12px"></div>
+        <div class="skeleton" style="height:14px;width:40%"></div>
+      </div>
+    </div>
+  `).join('');
+}
+3. Dark Mode Toggle
+javascriptconst darkToggle = document.getElementById('dark-toggle');
+const saved = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', saved);
+
+darkToggle?.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+});
+4. Cart Badge Update
+javascriptfunction updateCartBadge() {
+  const cart = JSON.parse(localStorage.getItem('cart') || '{"items":[]}');
+  const count = cart.items?.reduce((sum, i) => sum + i.qty, 0) || 0;
+  document.querySelectorAll('.cart-badge').forEach(el => {
+    el.textContent = count;
+    el.style.display = count > 0 ? 'flex' : 'none';
+  });
+}
+5. Search with Debounce
+javascriptlet searchTimer;
+document.getElementById('search-input')?.addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  const q = e.target.value.trim();
+  if (q.length < 2) return closeSearchDropdown();
+  searchTimer = setTimeout(() => runSearch(q), 300);
+});
+
+RESPONSIVE BREAKPOINTS
+css/* Mobile first */
+.container { width: 100%; padding: 0 16px; }
+.restaurant-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Tablet */
+@media (min-width: 768px) {
+  .container { padding: 0 32px; }
+  .restaurant-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  .restaurant-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+}
+Mobile Bottom Navigation Bar
+Show on mobile only (hidden on desktop):
+html<nav class="mobile-bottom-nav">
+  <a href="index.html" class="nav-item active">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Home</span>
+  </a>
+  <a href="#search" class="nav-item">
+    <span class="nav-icon">🔍</span>
+    <span class="nav-label">Search</span>
+  </a>
+  <a href="cart.html" class="nav-item">
+    <span class="nav-icon">🛒</span>
+    <span class="nav-label">Cart</span>
+  </a>
+  <a href="customer-dashboard.html" class="nav-item">
+    <span class="nav-icon">👤</span>
+    <span class="nav-label">Profile</span>
+  </a>
+</nav>
+css.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: white;
+  border-top: 1px solid var(--gray-200);
+  padding: 8px 0 env(safe-area-inset-bottom);
+  z-index: 1000;
+  justify-content: space-around;
+}
+@media (max-width: 767px) {
+  .mobile-bottom-nav { display: flex; }
+  body { padding-bottom: 70px; }
+}
+.nav-item {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 2px;
+  text-decoration: none; color: var(--gray-500);
+  font-size: 11px; font-weight: 500;
+}
+.nav-item.active { color: var(--primary); }
+
+ANIMATIONS TO ADD EVERYWHERE
+css/* Page load fade in */
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger children */
+.stagger > * {
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.20s; }
+
+/* Pulse for live/active indicators */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 107, 53, 0); }
+}
+.pulse { animation: pulse 2s infinite; }
+
+STRICT RULES FOR REPLIT
+
+Read every existing file BEFORE changing anything
+Keep all Firebase config and connection code exactly as is
+Keep all Firestore query logic exactly as is
+Keep all authentication logic exactly as is
+Only rewrite HTML structure and CSS styling
+Add missing JS features (toast, skeleton, dark mode) without breaking existing code
+Every page must work on mobile (375px) and desktop (1280px)
+Test that Firebase data still loads after UI changes
+All images use object-fit: cover to avoid stretching
+All pages must have consistent navbar and footer
+
+
+BUILD SEQUENCE FOR REPLIT
+Work in this order — complete each fully before next:
+
+Create css/design-system.css with all variables, components, animations above
+Fix index.html — navbar, hero carousel, categories, restaurant cards, footer
+Fix restaurant.html — header, tabs, menu items, deals, customization modal
+Fix cart.html — cart items, order summary, promo code
+Fix checkout.html — step indicator, address, payment, confirm
+Fix tracking.html — timeline, map, rider info
+Fix login.html + register.html — centered card, form, social login
+Fix vendor-dashboard.html — sidebar, all tabs
+Fix admin-dashboard.html — sidebar, all management sections
+Fix rider-dashboard.html — online toggle, order card, map
