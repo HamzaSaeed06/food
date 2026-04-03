@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout • Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <header class="navbar navbar--compact">
+      <div class="navbar__left">
+        <a class="icon-btn" href="./cart.html" aria-label="Back">←</a>
+        <a class="navbar__logo" href="./index.html">Foodie</a>
+      </div>
+      <div class="navbar__right">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+          <span class="icon">☾</span>
+        </button>
+        <div id="authArea" class="auth-area"></div>
+      </div>
+    </header>
+
+    <main class="page page--checkout">
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">Checkout</h2>
+        </div>
+
+        <div class="checkout-grid">
+          <div class="panel">
+            <h3 class="panel__title">Delivery</h3>
+            <div class="form">
+              <div class="form__row">
+                <label class="label" for="savedAddresses">Saved addresses</label>
+                <select id="savedAddresses" class="input">
+                  <option value="">Select saved address</option>
+                </select>
+              </div>
+              <div class="form__row">
+                <label class="label" for="deliveryAddress">Address</label>
+                <input id="deliveryAddress" class="input" type="text" placeholder="Street, area..." />
+              </div>
+              <div class="form__row form__row--2col">
+                <div>
+                  <label class="label" for="addrLat">Lat</label>
+                  <input id="addrLat" class="input" type="number" step="any" />
+                </div>
+                <div>
+                  <label class="label" for="addrLng">Lng</label>
+                  <input id="addrLng" class="input" type="number" step="any" />
+                </div>
+              </div>
+            </div>
+
+            <h3 class="panel__title">Payment</h3>
+            <div class="radio-group">
+              <label class="radio">
+                <input type="radio" name="paymentMethod" value="cod" checked />
+                <span>Cash on Delivery</span>
+              </label>
+              <label class="radio">
+                <input type="radio" name="paymentMethod" value="card" />
+                <span>Card (UI only)</span>
+              </label>
+            </div>
+
+            <div class="form">
+              <div class="form__row">
+                <label class="label" for="specialInstructions">Special instructions</label>
+                <textarea
+                  id="specialInstructions"
+                  class="input"
+                  rows="4"
+                  placeholder="Any notes for the rider or restaurant..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <h3 class="panel__title">Order Summary</h3>
+            <div id="checkoutItems" class="mini-items"></div>
+            <div class="summary">
+              <div class="summary__row">
+                <span>Subtotal</span>
+                <span id="sumSubtotal">0</span>
+              </div>
+              <div class="summary__row">
+                <span>Delivery fee</span>
+                <span id="sumDelivery">0</span>
+              </div>
+              <div class="summary__row">
+                <span>Discount</span>
+                <span id="sumDiscount">0</span>
+              </div>
+              <div class="summary__row summary__row--total">
+                <span>Total</span>
+                <span id="sumTotal">0</span>
+              </div>
+            </div>
+            <button id="placeOrderBtn" class="btn btn--primary btn--full" type="button">
+              Place Order
+            </button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Firebase (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+
+    <script src="./js/firebase-config.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/checkout.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,107 @@
+.restaurant-header{
+  border:1px solid var(--border);
+  border-radius:22px;
+  overflow:hidden;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.restaurant-banner{ width:100%; height:170px; object-fit:cover; display:block; }
+.restaurant-header__body{
+  padding:12px 14px 14px;
+  display:grid;
+  gap:10px;
+}
+.restaurant-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.restaurant-logo{
+  width:64px; height:64px; border-radius:999px; object-fit:cover;
+  border:3px solid var(--surface);
+  margin-top:-32px;
+  background:var(--surface);
+}
+.restaurant-title{ margin:0; font-weight:900; font-size:20px; }
+.restaurant-sub{ color:var(--muted); font-weight:700; font-size:12px; }
+.restaurant-badges{ display:flex; gap:8px; flex-wrap:wrap; }
+.status-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:12px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+}
+.status-badge.is-open{ color:var(--success); }
+.status-badge.is-closed{ color:var(--danger); }
+
+.menu{
+  display:grid;
+  gap:18px;
+}
+.menu-section{ scroll-margin-top: 88px; }
+.menu-section__title{ margin:0 0 10px; font-size:16px; font-weight:900; }
+.item-card{
+  display:flex;
+  gap:12px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.item-card__img{ width:84px; height:84px; border-radius:16px; object-fit:cover; background:var(--surface-2); }
+.item-card__body{ flex:1; display:grid; gap:6px; }
+.item-card__name{ margin:0; font-weight:900; }
+.item-card__desc{
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.item-card__foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.price{ font-weight:900; }
+.add-btn{
+  width:36px; height:36px;
+  border-radius:14px;
+  border:1px solid transparent;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color:white;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.deal-card{
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.deal-card__img{ width:100%; height:120px; object-fit:cover; display:block; }
+.deal-card__body{ padding:10px; display:grid; gap:6px; }
+.strike{ text-decoration: line-through; color:var(--muted); font-weight:700; }
+.countdown{ font-weight:900; color:var(--warning); }
+
+.reviews-list{ display:grid; gap:10px; }
+.review{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--surface);
+}
+.review__head{ display:flex; justify-content:space-between; gap:10px; }
+.review__name{ font-weight:900; }
+.review__date{ color:var(--muted); font-size:12px; }
+.review__comment{ margin:8px 0 0; color:var(--muted); }
+
+.header-skeleton{ height:260px; }
+

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Dashboard • Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar__left">
+        <a class="navbar__logo" href="./index.html">Foodie</a>
+      </div>
+      <div class="navbar__right">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+          <span class="icon">☾</span>
+        </button>
+        <div id="authArea" class="auth-area"></div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <aside class="sidebar">
+        <button class="sidebar__hamburger" id="sidebarToggle" type="button">Menu</button>
+        <a class="sidebar__item is-active" href="#overview">Overview</a>
+        <a class="sidebar__item" href="#restaurants">Restaurants</a>
+        <a class="sidebar__item" href="#categories">Categories</a>
+        <a class="sidebar__item" href="#promotions">Promotions</a>
+        <a class="sidebar__item" href="#users">Users</a>
+        <a class="sidebar__item" href="#riders">Riders</a>
+        <a class="sidebar__item" href="#orders">Orders</a>
+        <a class="sidebar__item" href="#settings">Settings</a>
+      </aside>
+
+      <section class="dash-content">
+        <div class="panel" id="overview">
+          <h2 class="panel__title">Overview</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat__label">Total Users</div>
+              <div id="statUsers" class="stat__value">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Total Restaurants</div>
+              <div id="statRestaurants" class="stat__value">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Orders Today</div>
+              <div id="statOrdersToday" class="stat__value">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Revenue Today</div>
+              <div id="statRevenueToday" class="stat__value">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="restaurants">
+          <h2 class="panel__title">Restaurants</h2>
+          <div id="restaurantsList" class="list"></div>
+        </div>
+
+        <div class="panel" id="categories">
+          <h2 class="panel__title">Categories</h2>
+          <form id="categoryForm" class="form form--inline">
+            <input id="catName" class="input" type="text" placeholder="Name" required />
+            <input id="catIcon" class="input" type="text" placeholder="Icon (emoji)" />
+            <button class="btn btn--secondary" type="submit">Add</button>
+          </form>
+          <p class="helper muted">Drag to reorder priority.</p>
+          <div id="categoriesList" class="list list--draggable"></div>
+        </div>
+
+        <div class="panel" id="promotions">
+          <h2 class="panel__title">Promotions</h2>
+          <form id="promoForm" class="form">
+            <div class="form__row">
+              <label class="label" for="promoTitle">Title</label>
+              <input id="promoTitle" class="input" type="text" required />
+            </div>
+            <div class="form__row">
+              <label class="label" for="promoSubtitle">Subtitle</label>
+              <input id="promoSubtitle" class="input" type="text" />
+            </div>
+            <div class="form__row form__row--2col">
+              <div>
+                <label class="label" for="promoType">Type</label>
+                <select id="promoType" class="input" required>
+                  <option value="admin">Admin</option>
+                  <option value="vendor">Vendor</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="promoPriority">Priority score</label>
+                <input id="promoPriority" class="input" type="number" value="0" required />
+              </div>
+            </div>
+            <div class="form__row">
+              <label class="label" for="promoRestaurantId">RestaurantId (optional)</label>
+              <input id="promoRestaurantId" class="input" type="text" />
+            </div>
+            <div class="form__row">
+              <label class="label" for="promoCode">Discount code (optional)</label>
+              <input id="promoCode" class="input" type="text" />
+            </div>
+            <div class="form__row form__row--2col">
+              <div>
+                <label class="label" for="promoStart">Start</label>
+                <input id="promoStart" class="input" type="datetime-local" required />
+              </div>
+              <div>
+                <label class="label" for="promoEnd">End</label>
+                <input id="promoEnd" class="input" type="datetime-local" required />
+              </div>
+            </div>
+            <div class="form__row">
+              <label class="label" for="promoImage">Image</label>
+              <input id="promoImage" class="input" type="file" accept="image/*" required />
+            </div>
+            <label class="switch">
+              <input id="promoActive" type="checkbox" checked />
+              <span>Active</span>
+            </label>
+            <button class="btn btn--primary" type="submit">Create promotion</button>
+          </form>
+          <div id="promotionsList" class="list"></div>
+        </div>
+
+        <div class="panel" id="users">
+          <h2 class="panel__title">Users</h2>
+          <div id="usersList" class="list"></div>
+        </div>
+
+        <div class="panel" id="riders">
+          <h2 class="panel__title">Riders</h2>
+          <div id="ridersList" class="list"></div>
+        </div>
+
+        <div class="panel" id="orders">
+          <h2 class="panel__title">Orders</h2>
+          <div id="allOrders" class="list"></div>
+        </div>
+
+        <div class="panel" id="settings">
+          <h2 class="panel__title">Settings</h2>
+          <form id="commissionForm" class="form form--inline">
+            <input
+              id="commissionPercent"
+              class="input"
+              type="number"
+              step="0.01"
+              min="0"
+              max="100"
+              placeholder="Commission %"
+              required
+            />
+            <button class="btn btn--secondary" type="submit">Save</button>
+          </form>
+          <div id="commissionInfo" class="helper muted"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+    <div id="modalHost" class="modal-host hidden" aria-hidden="true"></div>
+
+    <!-- Firebase (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+
+    <script src="./js/firebase-config.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/cloudinary.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/admin.js"></script>
+  </body>
+</html>
+

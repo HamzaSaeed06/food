@@ -1,0 +1,111 @@
+.hero{ margin-top:10px; }
+.carousel{
+  border-radius: 22px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  background:var(--surface);
+}
+.carousel__slides{
+  display:flex;
+  transition: transform .45s ease;
+}
+.slide{
+  min-width:100%;
+  height:170px;
+  display:flex;
+  align-items:stretch;
+}
+.slide__img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.carousel__controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+}
+.carousel__btn{
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  cursor:pointer;
+  font-size:18px;
+}
+.carousel__dots{ display:flex; gap:8px; justify-content:center; flex:1; }
+.dot{
+  width:10px; height:10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:transparent;
+  cursor:pointer;
+}
+.dot.is-active{ background:var(--primary); border-color: var(--primary); }
+
+.categories-row{
+  display:flex;
+  gap:10px;
+  overflow:auto;
+  padding-bottom:6px;
+}
+.cat-chip{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:10px 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  cursor:pointer;
+  font-weight:700;
+  white-space:nowrap;
+}
+.cat-chip.is-active{
+  border-color: rgba(255,75,58,.65);
+  color: var(--primary);
+}
+
+.restaurant-card{
+  min-width:260px;
+  scroll-snap-align:start;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+.restaurant-card__img{ width:100%; height:90px; object-fit:cover; }
+.restaurant-card__body{ padding:10px 10px 12px; display:grid; gap:6px; }
+.restaurant-card__title{ font-weight:900; margin:0; }
+.restaurant-card__meta{ display:flex; gap:10px; color:var(--muted); font-size:12px; }
+
+.restaurant-tile{
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+.restaurant-tile__img{ width:100%; height:110px; object-fit:cover; }
+.restaurant-tile__body{ padding:10px; display:grid; gap:6px; }
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+  width:max-content;
+}
+

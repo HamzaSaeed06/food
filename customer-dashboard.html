@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Customer Dashboard • Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar__left">
+        <a class="navbar__logo" href="./index.html">Foodie</a>
+      </div>
+      <div class="navbar__right">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+          <span class="icon">☾</span>
+        </button>
+        <a class="icon-btn" href="./cart.html" aria-label="Cart">
+          <span class="icon">🛒</span>
+          <span id="cartBadge" class="badge hidden">0</span>
+        </a>
+        <div id="authArea" class="auth-area"></div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <aside class="sidebar">
+        <a class="sidebar__item is-active" href="./customer-dashboard.html">Profile</a>
+        <a class="sidebar__item" href="#orders">Orders</a>
+        <a class="sidebar__item" href="#addresses">Addresses</a>
+        <a class="sidebar__item" href="#favorites">Favorites</a>
+      </aside>
+
+      <section class="dash-content">
+        <div class="panel" id="profile">
+          <h2 class="panel__title">Profile</h2>
+          <form id="profileForm" class="form">
+            <div class="form__row">
+              <label class="label" for="pName">Name</label>
+              <input id="pName" class="input" type="text" required />
+            </div>
+            <div class="form__row">
+              <label class="label" for="pPhone">Phone</label>
+              <input id="pPhone" class="input" type="tel" />
+            </div>
+            <div class="form__row">
+              <label class="label" for="pAddress">Default address</label>
+              <input id="pAddress" class="input" type="text" />
+            </div>
+            <button class="btn btn--primary" type="submit">Save</button>
+          </form>
+        </div>
+
+        <div class="panel" id="orders">
+          <h2 class="panel__title">Order History</h2>
+          <div id="orderHistory" class="list"></div>
+        </div>
+
+        <div class="panel" id="addresses">
+          <h2 class="panel__title">Saved Addresses</h2>
+          <form id="addressForm" class="form form--inline">
+            <input id="addrLabel" class="input" type="text" placeholder="Label (Home)" required />
+            <input id="addrText" class="input" type="text" placeholder="Address" required />
+            <input id="addrLat" class="input" type="number" step="any" placeholder="Lat" required />
+            <input id="addrLng" class="input" type="number" step="any" placeholder="Lng" required />
+            <button class="btn btn--secondary" type="submit">Add</button>
+          </form>
+          <div id="addressList" class="list"></div>
+        </div>
+
+        <div class="panel" id="favorites">
+          <h2 class="panel__title">Favorites</h2>
+          <div id="favoriteRestaurants" class="grid grid--restaurants"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Firebase (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+
+    <script src="./js/firebase-config.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/customer.js"></script>
+  </body>
+</html>
+

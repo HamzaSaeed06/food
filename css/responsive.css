@@ -1,0 +1,12 @@
+@media (max-width: 767px){
+  .navbar__center{ display:none; }
+  .form--inline{ grid-template-columns: 1fr; }
+  .checkout-grid{ display:grid; gap:14px; }
+  .checkout-panel{ position:sticky; bottom:80px; }
+}
+
+@media (min-width: 768px){
+  .checkout-grid{ display:grid; grid-template-columns: 1.3fr .7fr; gap:14px; }
+  .checkout-panel{ position:sticky; top:88px; align-self:start; }
+}
+

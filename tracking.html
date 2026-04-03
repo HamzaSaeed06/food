@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Order Tracking • Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <header class="navbar navbar--compact">
+      <div class="navbar__left">
+        <a class="icon-btn" href="./customer-dashboard.html" aria-label="Back">←</a>
+        <a class="navbar__logo" href="./index.html">Foodie</a>
+      </div>
+      <div class="navbar__right">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+          <span class="icon">☾</span>
+        </button>
+        <div id="authArea" class="auth-area"></div>
+      </div>
+    </header>
+
+    <main class="page page--tracking">
+      <section class="tracking-grid">
+        <div class="panel">
+          <h3 class="panel__title">Status</h3>
+          <div id="statusTimeline" class="timeline"></div>
+        </div>
+
+        <div class="panel panel--map">
+          <div id="map" class="map"></div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel__title">Details</h3>
+          <div id="orderDetails" class="details"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Firebase (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+
+    <!-- Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="./js/firebase-config.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/tracking.js"></script>
+  </body>
+</html>
+
